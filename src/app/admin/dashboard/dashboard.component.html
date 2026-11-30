@@ -1,11 +1,4 @@
-<app-header roleLabel="Admin"></app-header>
-
-<main class="dashboard">
+<app-nav-shell roleLabel="Admin" [items]="navItems">
   <h1>Admin dashboard</h1>
   <p>Welcome to SumeliaEdu. The school summary will appear here.</p>
-
-  <div class="links">
-    <a mat-flat-button color="primary" routerLink="/admin/students">Manage students</a>
-    <a mat-flat-button color="primary" routerLink="/admin/classes">Manage classes</a>
-  </div>
-</main>
+</app-nav-shell>

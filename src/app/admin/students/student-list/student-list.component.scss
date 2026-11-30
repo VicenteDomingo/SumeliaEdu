@@ -1,9 +1,3 @@
-.page {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
 .search {
   width: 100%;
 }
@@ -88,5 +82,11 @@
 .fab {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: 80px;
+}
+
+@media (min-width: 768px) {
+  .fab {
+    bottom: 24px;
+  }
 }

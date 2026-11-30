@@ -19,6 +19,7 @@ import { StudentFormComponent } from './students/student-form/student-form.compo
 import { ClassesPageComponent } from './classes/classes-page/classes-page.component';
 import { ClassFormComponent } from './classes/class-form/class-form.component';
 import { SubjectFormComponent } from './classes/subject-form/subject-form.component';
+import { AnnouncementsAdminComponent } from './announcements/announcements-admin/announcements-admin.component';
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { SubjectFormComponent } from './classes/subject-form/subject-form.compon
     ClassesPageComponent,
     ClassFormComponent,
     SubjectFormComponent,
+    AnnouncementsAdminComponent,
   ],
   imports: [
     CommonModule,

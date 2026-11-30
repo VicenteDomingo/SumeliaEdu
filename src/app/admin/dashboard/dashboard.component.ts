@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ADMIN_NAV } from '../admin-nav';
 
 @Component({
   selector: 'app-dashboard',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent {
-
+  navItems = ADMIN_NAV;
 }

@@ -1,11 +1,4 @@
-<!-- Component header reutilitzable (shared) -->
-<app-header roleLabel="Admin"></app-header>
-
-<main class="page">
-
-  <a mat-button routerLink="/admin/dashboard">
-    <mat-icon>arrow_back</mat-icon> Dashboard
-  </a>
+<app-nav-shell roleLabel="Admin" [items]="navItems">
 
   <h1>Students</h1>
 
@@ -69,8 +62,8 @@
   }
 
   <a mat-fab color="primary" routerLink="/admin/students/new"
-    class="fab" aria-label="Add new student">
+     class="fab" aria-label="Add new student">
     <mat-icon>add</mat-icon>
   </a>
 
-</main>
+</app-nav-shell>

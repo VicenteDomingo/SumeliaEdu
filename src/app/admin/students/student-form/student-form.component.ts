@@ -18,6 +18,7 @@ import {
   SchoolClass, 
   StudentData 
 } from '../../../shared/models/database.models';
+import { ADMIN_NAV } from '../../admin-nav';
 
 type StudentFormControls = {
   full_name: FormControl<string>;
@@ -35,6 +36,7 @@ type StudentFormControls = {
 })
 export class StudentFormComponent implements OnInit {
 
+  navItems = ADMIN_NAV;
   studentForm: FormGroup<StudentFormControls>;
   classes: SchoolClass[] = []; // Variable per guardar les classes que recuperem de Supabase. Ho tipem amb SchoolClass[] -> la variable contindrà un llistat d'elements del tipus SchoolClass
   parents: Profile[] = [];     // Igual que la variable anterior

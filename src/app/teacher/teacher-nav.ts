@@ -29,7 +29,7 @@ export const TEACHER_NAV: NavItem[] =
     label: 'Announcements', // Anuncis
     icon: 'campaign', 
     route: '/teacher/announcements', 
-    enabled: false 
+    enabled: true 
   },
 
   { 

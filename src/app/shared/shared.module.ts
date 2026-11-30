@@ -8,12 +8,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { NavShellComponent } from './nav-shell/nav-shell.component';
 import { RouterModule } from '@angular/router';
 import { StatusBadgeComponent } from './status-badge/status-badge.component';
+import { AnnouncementCardComponent } from './announcement-card/announcement-card.component';
 
 @NgModule({
   declarations: [
     HeaderComponent,
     NavShellComponent,
-    StatusBadgeComponent
+    StatusBadgeComponent,
+    AnnouncementCardComponent
   ],
   imports: [
     CommonModule,
@@ -25,7 +27,8 @@ import { StatusBadgeComponent } from './status-badge/status-badge.component';
   exports: [
     HeaderComponent,
     NavShellComponent,
-    StatusBadgeComponent
+    StatusBadgeComponent,
+    AnnouncementCardComponent
   ]
 })
 export class SharedModule { }

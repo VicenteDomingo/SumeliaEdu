@@ -1,6 +1,5 @@
-<app-header roleLabel="Admin"></app-header>
+<app-nav-shell roleLabel="Admin" [items]="navItems">
 
-<main class="page">
 
   <a mat-button routerLink="/admin/students">
     <mat-icon>arrow_back</mat-icon> Students
@@ -72,4 +71,4 @@
 
   </form>
 
-</main>
+</app-nav-shell>

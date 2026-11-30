@@ -1,8 +1,8 @@
-// Aquest servei contindrà les operacions específiques relacionades amb l'alumnat, les classes i famílies. 
+// Aquest servei contindrà les operacions específiques relacionades amb l'alumnat, les classes i famílies. En farà ús l'admin (crear, llistar, editar, desactivar). A més, el dashboard del Teacher i les pantalles de la família reutilitzen getStudents()
 
 import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import {
+import { // Els Tipus / l'estructura de les dades que usarem
   Profile,
   SchoolClass,
   Student,
@@ -68,14 +68,14 @@ export class StudentService {
   async createStudent(student: StudentData) { // Esperem rebre un objecte amb l'estructura definina a la interfície StudentData 
     return await this.supabase.client
     .from('students')
-    .insert(student);
+    .insert(student); // Afegim un fila -> SQL: INSERT INTO students (...) VALUES (...)
   }
 
   // Modificar les dades d'un alumne que ja existeix. 
   async updateStudent(id: string, student: StudentData) { // Passem com a paràmetres l'id de l'alumne a modificar i les noves dades de l'alumne
     return await this.supabase.client
     .from('students') // table students
-    .update(student)  // update modifica els camps de l'alumne amb els valors de l'objecte student
+    .update(student)  // update modifica sols els camps de l'alumne amb els valors de l'objecte student
     .eq('id', id);    // sols volem modificar el registre l'id del cual coincidisca amb el rebut
   }
 
@@ -87,3 +87,16 @@ export class StudentService {
       .eq('id', id);
   }
 }
+
+// Què ocorre en crear un alumne?
+
+// 1. L'Admin omple el formulari i prem 'Create Student'
+// 2. StudentFormComponent.onSubmit() construeix StudentData (school_id ho llegeix del perfil de l'admin, no ho escriu ningú)
+//3. Cridem a studentService.createStudent(student) -> .from('students').insert(student)
+// 4. Supabase rep la petició amb el token JWT de l'admin
+// 5. La BBDD aplica les capes en aquest ordre:
+//        GRANT -> authenticated té INSERT en students
+//        RLS   -> students_insert_admin: rol admin i el mateix school_id
+//        Restriccions -> clau forània de classe_id, CHECK de gender, NOT NULL
+// 6. Es guarda la fila. Supabase respon sense error
+// 7. El formulari mostra "Student saved." i torna a la llista

@@ -1,0 +1,97 @@
+<app-nav-shell roleLabel="Admin" [items]="navItems">
+
+  <h1>Announcements</h1>
+
+  @if (loading) {
+    <p role="status">Loading...</p>
+
+  } @else {
+
+    @if (announcements.length === 0) {
+      <p>No announcements yet. Publish the first one below.</p>
+    } @else {
+      <div class="list">
+        @for (item of announcements; track item.id) {
+          <app-announcement-card [announcement]="item">
+
+            @if (item.rsvp) {
+              <p class="rsvp-count">
+                RSVP: {{ countAnswers(item.id, 'yes') }} yes · {{ countAnswers(item.id, 'no') }} no
+              </p>
+            }
+
+            <button mat-stroked-button type="button" (click)="deleteAnnouncement(item)">
+              Delete
+            </button>
+
+          </app-announcement-card>
+        }
+      </div>
+    }
+
+    <h2>New announcement</h2>
+
+    <form [formGroup]="announcementForm" #formDirective="ngForm" (ngSubmit)="onSubmit(formDirective)">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput type="text" formControlName="title" />
+        @if (announcementForm.controls.title.hasError('required')) {
+          <mat-error>Title is required</mat-error>
+        }
+        @if (announcementForm.controls.title.hasError('minlength')) {
+          <mat-error>Minimum 3 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Message</mat-label>
+        <textarea matInput rows="4" formControlName="body"></textarea>
+        @if (announcementForm.controls.body.hasError('required')) {
+          <mat-error>Message is required</mat-error>
+        }
+        @if (announcementForm.controls.body.hasError('minlength')) {
+          <mat-error>Minimum 3 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Send to</mat-label>
+        <mat-select formControlName="target">
+          @for (audience of audiences; track audience.value) {
+            <mat-option [value]="audience.value">{{ audience.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (showClassSelect) {
+        <mat-form-field appearance="outline">
+          <mat-label>Class</mat-label>
+          <mat-select formControlName="class_id">
+            @for (schoolClass of classes; track schoolClass.id) {
+              <mat-option [value]="schoolClass.id">{{ schoolClass.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      <label class="check">
+        <input type="checkbox" formControlName="pinned" />
+        Pin this announcement
+      </label>
+
+      <label class="check">
+        <input type="checkbox" formControlName="rsvp" />
+        Ask families to confirm attendance (RSVP)
+      </label>
+
+      <button mat-flat-button color="primary" type="submit"
+              class="save-button" [disabled]="saving">
+        Publish announcement
+      </button>
+
+    </form>
+
+  }
+
+</app-nav-shell>

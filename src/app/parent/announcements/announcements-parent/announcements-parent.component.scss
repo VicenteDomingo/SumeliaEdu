@@ -1,0 +1,38 @@
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.rsvp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rsvp-btn {
+  min-width: 72px;
+  min-height: 44px;
+  border: 1px solid #757575;
+  border-radius: 8px;
+  background: white;
+  color: #212121;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rsvp-btn.selected {
+  border-color: #0d47a1;
+  background: #0d47a1;
+  color: white;
+}
+
+.rsvp-btn:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 2px;
+}
+
+.your-answer {
+  margin: 8px 0 0;
+  font-size: 14px;
+}

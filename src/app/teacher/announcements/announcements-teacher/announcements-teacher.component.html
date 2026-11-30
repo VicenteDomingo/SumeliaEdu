@@ -1,0 +1,80 @@
+<app-nav-shell roleLabel="Teacher" [items]="navItems">
+
+  <h1>Announcements</h1>
+
+  @if (loading) {
+    <p role="status">Loading...</p>
+
+  } @else {
+
+    @if (announcements.length === 0) {
+      <p>No announcements yet.</p>
+    } @else {
+      <div class="list">
+        @for (item of announcements; track item.id) {
+          <app-announcement-card [announcement]="item">
+
+            @if (item.author_id === userId) {
+              <button mat-stroked-button type="button" (click)="deleteAnnouncement(item)">
+                Delete
+              </button>
+            }
+
+          </app-announcement-card>
+        }
+      </div>
+    }
+
+    <h2>New announcement for your class</h2>
+
+    @if (myClasses.length === 0) {
+      <p>You have no classes assigned yet. Ask your school administrator.</p>
+    } @else {
+
+      <form [formGroup]="announcementForm" #formDirective="ngForm" (ngSubmit)="onSubmit(formDirective)">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input matInput type="text" formControlName="title" />
+          @if (announcementForm.controls.title.hasError('required')) {
+            <mat-error>Title is required</mat-error>
+          }
+          @if (announcementForm.controls.title.hasError('minlength')) {
+            <mat-error>Minimum 3 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Message</mat-label>
+          <textarea matInput rows="4" formControlName="body"></textarea>
+          @if (announcementForm.controls.body.hasError('required')) {
+            <mat-error>Message is required</mat-error>
+          }
+          @if (announcementForm.controls.body.hasError('minlength')) {
+            <mat-error>Minimum 3 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Class</mat-label>
+          <mat-select formControlName="class_id">
+            @for (schoolClass of myClasses; track schoolClass.id) {
+              <mat-option [value]="schoolClass.id">{{ schoolClass.name }}</mat-option>
+            }
+          </mat-select>
+          @if (announcementForm.controls.class_id.hasError('required')) {
+            <mat-error>Select a class</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit"
+                class="save-button" [disabled]="saving">
+          Publish announcement
+        </button>
+
+      </form>
+
+    }
+  }
+
+</app-nav-shell>

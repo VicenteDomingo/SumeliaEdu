@@ -12,12 +12,14 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { SharedModule } from '../shared/shared.module';
 import { AttendanceHistoryComponent } from './attendance/attendance-history/attendance-history.component';
 import { GradesViewComponent } from './grades/grades-view/grades-view.component';
+import { AnnouncementsParentComponent } from './announcements/announcements-parent/announcements-parent.component';
 
 @NgModule({
   declarations: [
     DashboardComponent,
     AttendanceHistoryComponent,
-    GradesViewComponent
+    GradesViewComponent,
+    AnnouncementsParentComponent
   ],
   imports: [
     CommonModule,

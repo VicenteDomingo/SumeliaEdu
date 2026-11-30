@@ -1,0 +1,21 @@
+@if (announcement) {
+  <article class="card" [class.pinned]="announcement.pinned">
+
+    <div class="tags">
+      @if (announcement.pinned) {
+        <span class="tag pinned-tag">Pinned</span>
+      }
+      @if (announcement.rsvp) {
+        <span class="tag">RSVP</span>
+      }
+      <span class="tag">{{ audience }}</span>
+    </div>
+
+    <h2>{{ announcement.title }}</h2>
+    <p class="meta">{{ announcement.profiles?.full_name }} · {{ announcement.created_at | date:'d MMM y' }}</p>
+    <p class="body">{{ announcement.body }}</p>
+
+    <ng-content></ng-content>
+
+  </article>
+}

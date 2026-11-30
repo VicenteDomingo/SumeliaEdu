@@ -11,6 +11,7 @@ import {
   StudentWithClass,
   Subject
 } from '../../../shared/models/database.models'; // Necessitem les següents interfícies per indicar a TypeScript el tipus d'informació que volem emmagatzemaren cada variable
+import { ADMIN_NAV } from '../../admin-nav';
 
 @Component({
   selector: 'app-classes-page',
@@ -19,6 +20,7 @@ import {
 })
 export class ClassesPageComponent implements OnInit {
 
+  navItems = ADMIN_NAV;
   classes: SchoolClass[] = []; // Variable per al llistat de les classes
   subjects: Subject[] = []; // Variable per al llistat de totes les assignatures 
   teachers: Profile[] = []; // Variable per al llistat de professors

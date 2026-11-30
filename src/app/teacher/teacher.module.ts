@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,12 +12,14 @@ import { TeacherRoutingModule } from './teacher-routing.module';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { TakeAttendanceComponent } from './attendance/take-attendance/take-attendance.component';
 import { EnterGradesComponent } from './grades/enter-grades/enter-grades.component';
+import { AnnouncementsTeacherComponent } from './announcements/announcements-teacher/announcements-teacher.component';
 
 @NgModule({
   declarations: [
     DashboardComponent,
     TakeAttendanceComponent,
-    EnterGradesComponent
+    EnterGradesComponent,
+    AnnouncementsTeacherComponent
   ],
   imports: [
     CommonModule,
@@ -28,7 +30,8 @@ import { EnterGradesComponent } from './grades/enter-grades/enter-grades.compone
     MatInputModule,
     MatSelectModule,
     SharedModule,
-    TeacherRoutingModule
+    TeacherRoutingModule,
+    ReactiveFormsModule
   ]
 })
 export class TeacherModule { }

@@ -5,5 +5,5 @@ export const PARENT_NAV: NavItem[] = [
   { label: 'Home', icon: 'home', route: '/parent/dashboard', enabled: true },
   { label: 'Attendance', icon: 'fact_check', route: '/parent/attendance', enabled: true },
   { label: 'Grades', icon: 'edit_note', route: '/parent/grades', enabled: true },
-  { label: 'Announcements', icon: 'campaign', route: '/parent/announcements', enabled: false }
+  { label: 'Announcements', icon: 'campaign', route: '/parent/announcements', enabled: true }
 ];

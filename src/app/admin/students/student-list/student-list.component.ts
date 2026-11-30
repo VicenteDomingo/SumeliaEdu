@@ -8,6 +8,7 @@ import { NotificationService } from '../../../shared/services/notification.servi
 
 // Exportem les interfícies SchoolClass i StudentWithClass
 import { SchoolClass, StudentWithClass } from '../../../shared/models/database.models';
+import { ADMIN_NAV } from '../../admin-nav';
 
 @Component({
   selector: 'app-student-list',
@@ -16,7 +17,8 @@ import { SchoolClass, StudentWithClass } from '../../../shared/models/database.m
 })
 
 export class StudentListComponent implements OnInit {
-
+  
+  navItems = ADMIN_NAV;
   students: StudentWithClass[] = []; // Variable students de tipus array. Comença amb [] -llistat buit- ja que encara no hem rebut alumnat de Supabase
   classes: SchoolClass[] = []; // De forma similar a students, la variable classes emmagatzema un array de classes 
   searchText = ''; // Amb aquesta variable emmagatzemem el que l'usuari escriu al cercador

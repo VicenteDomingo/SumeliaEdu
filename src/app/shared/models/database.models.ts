@@ -194,3 +194,29 @@ export interface GradeData {
 export interface GradeWithSubject extends Grade {
   subjects: { name: string } | null;
 }
+
+
+// Interfície que herda les propietats d'Announcement i afegeix dues mes. Representa un anunci junt amb el nom de qui l'ha creat i la seua classe. En recuperar els anuncis de Supabase, volem mostrar no solament el títol i contingut, també qui l'ha publicat i a quina classe va dirigit
+export interface AnnouncementWithDetails extends Announcement {
+  profiles: { full_name: string } | null;
+  classes: { name: string } | null;
+}
+
+// Interfície que descriu les dades que necessitem enviar a Supabse quan publiquem un anunci
+export interface AnnouncementData {
+  school_id: string;
+  author_id: string;
+  title: string;
+  body: string;
+  target: AnnouncementTarget; // Amb el type definit al principi. Els anuncis van per a -> 'all' | 'parents' | 'teachers' | 'class'
+  class_id: string | null; // En cas que target siga class, necessitem un class_id. Si target es all, parents o teachers, aleshores serà null
+  pinned: boolean;
+  rsvp: boolean;
+}
+
+// Interfície que descriu les dades que enviem a Supabase quan una família respon a un anunci que solicita confirmació
+export interface RsvpData {
+  announcement_id: string;
+  user_id: string;
+  response: RsvpAnswer; // tipus definit a l'inici amb resposta 'yes' | 'no'
+}

@@ -1,11 +1,5 @@
-<app-header roleLabel="Admin"></app-header>
-
-<main class="page">
-
-  <a mat-button routerLink="/admin/dashboard">
-    <mat-icon>arrow_back</mat-icon> Dashboard
-  </a>
-
+<app-nav-shell roleLabel="Admin" [items]="navItems">
+  
   <h1>Classes &amp; Subjects</h1>
 
   <mat-tab-group>
@@ -92,4 +86,4 @@
 
   </mat-tab-group>
 
-</main>
+</app-nav-shell>

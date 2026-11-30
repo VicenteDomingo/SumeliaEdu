@@ -1,0 +1,47 @@
+<app-nav-shell roleLabel="Parent" [items]="navItems">
+
+  <h1>Announcements</h1>
+
+  @if (loading) {
+    <p role="status">Loading...</p>
+
+  } @else if (announcements.length === 0) {
+    <p>No announcements yet.</p>
+
+  } @else {
+
+    <div class="list">
+      @for (item of announcements; track item.id) {
+        <app-announcement-card [announcement]="item">
+
+          @if (item.rsvp) {
+            <div class="rsvp" role="group" [attr.aria-label]="'Will you attend ' + item.title + '?'">
+              <span>Will you attend?</span>
+
+              <button type="button" class="rsvp-btn"
+                      [class.selected]="answers[item.id] === 'yes'"
+                      [attr.aria-pressed]="answers[item.id] === 'yes'"
+                      (click)="answer(item.id, 'yes')">
+                Yes
+              </button>
+
+              <button type="button" class="rsvp-btn"
+                      [class.selected]="answers[item.id] === 'no'"
+                      [attr.aria-pressed]="answers[item.id] === 'no'"
+                      (click)="answer(item.id, 'no')">
+                No
+              </button>
+            </div>
+
+            @if (answers[item.id]) {
+              <p class="your-answer">Your answer: {{ answers[item.id] === 'yes' ? 'Yes' : 'No' }}</p>
+            }
+          }
+
+        </app-announcement-card>
+      }
+    </div>
+
+  }
+
+</app-nav-shell>
