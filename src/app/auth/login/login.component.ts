@@ -74,6 +74,8 @@ export class LoginComponent {
     // Després de saber que la constrasenya i email són correctes, cal comprovar el rol de l'usuari. Com que data i error ja existeixen, les guardem data: profile i error: profileError. No poden existir dues variables amb el mateix nom dins d'una mateixa funció. 
     const { data: profile, error: profileError } =
       await this.supabase.getProfile(data.user.id);
+    
+    // console.log(profile);
 
     if (profileError || !profile) {
       this.errorMessage = 'Your account has no profile. Contact your school administrator.';
