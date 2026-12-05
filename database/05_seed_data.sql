@@ -3,7 +3,8 @@ Insertem les següents dades de prova (seed data) a Supabase per poder començar
 */
 
 -- Dues classes, amb el professor com a tutor
-INSERT INTO classes (id, school_id, name, year, tutor_id) VALUES
+INSERT INTO classes (id, school_id, name, year, tutor_id) VALUESñ`lp`l`ñÇÑ
++`+ç
 ('c0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', 'Grade 6A', 2026, 'e45aeac9-b673-4136-955a-b6315d6cfee3'),
 ('c0000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000001', 'Grade 7B', 2026, 'e45aeac9-b673-4136-955a-b6315d6cfee3');
 

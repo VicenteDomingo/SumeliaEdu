@@ -1,11 +1,20 @@
+# https://www.youtube.com/watch?v=GxzdrUQCAD0 -> # Tutorial de referència que ens serveix de guia per al desplegament (deploy) de SumeliaEdu a Netlify.
+
+# "The netlify.toml is a configuration file that specifies how Netlify builds and deploys your site — including redirects, branch and context-specific settings, and more" https://docs.netlify.com/build/configure-builds/file-based-configuration/ 
+
 [build]
-  command = "npm run build"
-  publish = "dist/sumeliaedu/browser"
+
+  command = "npm run build" #Command que executarà Netlify. Llança l'script "build" definit a package.json, que compila l'aplicació Angular mitjançant Angular CLI.
+
+  publish = "dist/sumeliaedu/browser" # Carpeta que conté els fitxers generats per Angular després de la compilació, preparats per publicar en producció.
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "20" # Versió de Node.js que utilitzarà Netlify durant el procés de compilació.
 
-[[redirects]]
+[[redirects]] # Regla de reescriptura per a aplicacions Angular SPA. Les peticions a qualsevol ruta es serveixen mitjançant index.html, sense canviar l'URL. Angular Router interpreta la ruta i mostra la pantalla corresponent.
+
   from = "/*"
   to = "/index.html"
   status = 200
+
+
